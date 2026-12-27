@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Unboundedness of max_m (f(n,m) - f(n,n)) for Distinct Multiples in Intervals (Erdős Problem 711 Part II)
+  description: Lean 4 formalization by Gemini Neon of Erdős Problem 711 Part II
+    (Erdos711.erdos_711.parts.ii from google-deepmind/formal-conjectures), proving
+    that max_m (f(n,m) - f(n,n)) → ∞ as n → ∞, originally settled by Wouter van Doorn
+    (2026) via the transfer inequality kn + f(kn, kn) ≤ k^2 n + f(n, k^2 n) combined
+    with diagonal Erdős–Pomerance bounds.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11B83
+  - 11N25
+sources:
+- title: On the length of an interval that contains distinct multiples of the first n positive integers
+  authors:
+  - Wouter van Doorn
+  location: https://arxiv.org/abs/2601.16972
+  type: paper
+  relationship: formalizes
+  note: W. van Doorn, Integers 26 (2026), #A7 (arXiv:2601.16972).
+- title: Matching the natural numbers up to n with distinct multiples in another interval
+  authors:
+  - Paul Erdős
+  - Carl Pomerance
+  location: Indag. Math. 83 (2) (1980), 147–161
+  type: paper
+  relationship: background
+  note: P. Erdős and C. Pomerance (1980), origin of the conjecture and diagonal bounds.
+- title: Erdős Problem #711
+  authors:
+  - Thomas Bloom
+  location: https://www.erdosproblems.com/711
+  type: other
+  relationship: background
+  note: Erdős Problems database entry for Problem #711.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/711.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/711.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement(s): Erdos711.erdos_711.parts.ii.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/711.lean
+  relationship: adapts
+  note: Adapted the statement(s) of Erdos711.erdos_711.parts.ii for the standalone challenge.
+status:
+  scope: "Lean 4 formalization by Gemini Neon of Erdos711.erdos_711.parts.ii from
+    google-deepmind/formal-conjectures, proving that max_m (f(n,m) - f(n,n)) diverges
+    to infinity as n tends to infinity."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos711
+  statements:
+  - name: erdos_711.parts.ii
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/711.lean.

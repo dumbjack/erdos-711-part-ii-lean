@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos711.erdos_711.parts.ii"
+  ],
+  "enable_nanoda": false
+}
